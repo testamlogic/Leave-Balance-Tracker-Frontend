@@ -63,7 +63,7 @@ export default function RegisterPage() {
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleRegister}>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 mb-10">
             <div className="space-y-2">
               <Label htmlFor="fullName">Full Name</Label>
               <Input
