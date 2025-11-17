@@ -8,9 +8,9 @@ export const AuthAPI = {
             body: JSON.stringify({email,password})
         }),
 
-    register:(name:string,email:string,password:string) =>
+    register:(data: { fullName: string; email: string; password: string }) =>
         apiFetch("/auth/register",{
             method: "POST",
-            body: JSON.stringify({name,email,password})
+            body: JSON.stringify(data)
         }),
 }
