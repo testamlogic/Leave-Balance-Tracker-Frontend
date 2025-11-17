@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { AuthAPI } from "@/lib/endpoints/auth";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -24,9 +25,8 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
-  // NEW ERROR STATE
   const [errorText, setErrorText] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +38,7 @@ export default function RegisterPage() {
     }
 
     setIsLoading(true);
-    setErrorText(""); // clear previous errors
+    setErrorText("");
 
     try {
       await AuthAPI.register({ fullName, email, password });
@@ -56,8 +56,8 @@ export default function RegisterPage() {
         errorMessage = backendMessage;
       }
 
-      setErrorText(errorMessage); // show on page
-      toast.error(errorMessage);  // show toast
+      setErrorText(errorMessage);
+      toast.error(errorMessage);
     } finally {
       setIsLoading(false);
     }
@@ -103,22 +103,33 @@ export default function RegisterPage() {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 relative">
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                className="pr-10"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute inset-y-0 right-0 top-4 flex items-center pr-3 text-gray-500 hover:text-gray-700"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? (
+                  <EyeOff className="h-5 w-5" />
+                ) : (
+                  <Eye className="h-5 w-5" />
+                )}
+              </button>
             </div>
           </CardContent>
-
-          {/* 🔥 ERROR MESSAGE UI */}
           {errorText && (
-            <p className="text-red-600 text-sm text-center -mt-0 mb-8">{errorText}</p>
+            <p className="text-red-600 text-sm text-center mt-0 mb-8">{errorText}</p>
           )}
 
           <CardFooter className="flex flex-col gap-4">
